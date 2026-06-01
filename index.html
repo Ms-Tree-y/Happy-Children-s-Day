@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎈 六一儿童节 · 隐藏人格测试</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper: #f4e8c1;
+  --paper-dark: #e8d5a3;
+  --ink: #3b2f2f;
+  --ink-light: #6b5b4b;
+  --ink-faded: #8b7b6b;
+  --red-pencil: #c0504a;
+  --blue-ink: #3a5a8c;
+  --green: #5a7a4a;
+  --yellow-highlight: #f5e08b;
+  --border-rough: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --font-title: 'Ma Shan Zheng', 'ZCOOL XiaoWei', cursive;
+  --font-body: 'Noto Serif SC', 'ZCOOL XiaoWei', 'SimSun', serif;
+  --font-hand: 'Ma Shan Zheng', cursive;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  /* Layered paper texture */
+  background-color: #c8b896;
+  background-image:
+    /* Outer aged border */
+    radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.08) 0%, transparent 70%),
+    /* Paper grain */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(139, 115, 85, 0.03) 2px,
+      rgba(139, 115, 85, 0.03) 4px
+    ),
+    /* Warm paper base */
+    linear-gradient(175deg, #f7eed8 0%, #f0e2c0 30%, #e8d5a8 60%, #f2e4c4 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+/* Stacked paper sheets effect behind the main card */
+body::before {
+  content: '';
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+  width: min(92vw, 560px);
+  height: min(88vh, 680px);
+  background: #e0ccb0;
+  border-radius: 8px;
+  box-shadow: 2px 3px 15px rgba(0,0,0,0.12);
+  z-index: 0;
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(1deg);
+  width: min(92vw, 560px);
+  height: min(88vh, 680px);
+  background: #ecdcc4;
+  border-radius: 6px;
+  box-shadow: 1px 2px 12px rgba(0,0,0,0.10);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========== MAIN CONTAINER ========== */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  min-height: 560px;
+  background:
+    /* Notebook lines */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(135, 180, 210, 0.10) 27px,
+      rgba(135, 180, 210, 0.10) 28px
+    ),
+    /* Red margin line */
+    linear-gradient(90deg, transparent 38px, rgba(192, 80, 74, 0.12) 38px, rgba(192, 80, 74, 0.12) 39px, transparent 39px),
+    /* Paper color */
+    linear-gradient(180deg, #faf3e0 0%, #f5e8c8 100%);
+  border-radius: var(--border-rough);
+  box-shadow:
+    0 1px 4px rgba(0,0,0,0.08),
+    0 4px 20px rgba(0,0,0,0.12),
+    inset 0 0 80px rgba(200, 180, 140, 0.3);
+  padding: 36px 32px 32px;
+  border: 2px solid #d4c0a0;
+  position: relative;
+  overflow: hidden;
+  transition: min-height 0.4s ease;
+}
+
+/* Torn paper top edge */
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: -10px; right: -10px;
+  height: 20px;
+  background:
+    linear-gradient(180deg, transparent 0%, #faf3e0 100%);
+  filter: url(#torn-edge) if supported;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Paper fold / coffee stain */
+.app-container::after {
+  content: '';
+  position: absolute;
+  bottom: 40px; right: -20px;
+  width: 100px; height: 80px;
+  background: radial-gradient(ellipse, rgba(160, 120, 80, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== PAPER CLIP DECORATION ========== */
+.paper-clip {
+  position: absolute;
+  top: -12px;
+  right: 28px;
+  z-index: 10;
+  width: 32px;
+  height: 70px;
+  pointer-events: none;
+}
+.paper-clip svg { width: 100%; height: 100%; }
+
+/* ========== HEADER / TITLE AREA ========== */
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.header .date-badge {
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  color: var(--red-pencil);
+  background: rgba(192, 80, 74, 0.08);
+  padding: 3px 14px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+.header h1 {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0;
+  position: relative;
+  display: inline-block;
+}
+
+/* Wavy pencil underline */
+.header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 5%; right: 5%;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    var(--red-pencil) 0px,
+    var(--red-pencil) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  border-radius: 10px;
+  opacity: 0.6;
+}
+
+.header .subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-faded);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #d4c8b0;
+  border: 2px solid #c0b090;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.progress-dot.done {
+  background: var(--green);
+  border-color: var(--green);
+  transform: scale(1.1);
+}
+
+.progress-dot.active {
+  background: var(--red-pencil);
+  border-color: var(--red-pencil);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(192, 80, 74, 0.15);
+}
+
+.progress-dot::after {
+  content: '';
+  position: absolute;
+  top: -3px; left: -3px;
+  right: -3px; bottom: -3px;
+  border-radius: 50%;
+  border: 1px dashed rgba(139, 115, 85, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.progress-dot.active::after { opacity: 1; }
+
+/* ========== PAGES (SLIDES) ========== */
+.page {
+  display: none;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.page.visible {
+  display: flex;
+  animation: pageIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== START PAGE ========== */
+.start-illustration {
+  text-align: center;
+  margin: 10px 0 14px;
+  position: relative;
+}
+
+.start-illustration .doodle-group {
+  display: inline-block;
+  position: relative;
+  font-size: 5rem;
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.start-illustration .doodle-shadow {
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 10px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.intro-text {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.8;
+  margin: 8px 0 20px;
+  padding: 12px 16px;
+  background: rgba(245, 224, 139, 0.2);
+  border-left: 3px solid var(--yellow-highlight);
+  border-radius: 0 12px 12px 0;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-block;
+  padding: 12px 36px;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  color: #fff;
+  background: var(--red-pencil);
+  border: none;
+  border-radius: var(--border-rough);
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  box-shadow: 0 3px 0 #8b3530, 0 4px 10px rgba(0,0,0,0.15);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #8b3530, 0 6px 14px rgba(0,0,0,0.18);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8b3530, 0 2px 5px rgba(0,0,0,0.12);
+}
+
+.btn-secondary {
+  background: var(--blue-ink);
+  box-shadow: 0 3px 0 #2a4a6c, 0 4px 10px rgba(0,0,0,0.15);
+}
+.btn-secondary:hover { box-shadow: 0 4px 0 #2a4a6c, 0 6px 14px rgba(0,0,0,0.18); }
+.btn-secondary:active { box-shadow: 0 1px 0 #2a4a6c, 0 2px 5px rgba(0,0,0,0.12); }
+
+.btn-center { text-align: center; margin-top: 10px; }
+
+/* ========== QUESTION PAGE ========== */
+.q-number {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--red-pencil);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.q-number .pencil-circle {
+  display: inline-block;
+  width: 32px; height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 50%;
+  border: 2px dashed var(--red-pencil);
+  margin-right: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  animation: pencilDance 2s ease-in-out infinite;
+}
+
+@keyframes pencilDance {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.q-text {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 8px 0 18px;
+  padding-left: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Options */
+.options-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px solid #d4c8b0;
+  border-radius: 8px 20px 20px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--blue-ink);
+  transform: translateX(3px);
+  box-shadow: 2px 3px 12px rgba(0,0,0,0.08);
+}
+
+.option-btn:active {
+  transform: scale(0.98);
+}
+
+.option-btn .option-letter {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  line-height: 28px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--yellow-highlight);
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 0.85rem;
+  font-family: var(--font-hand);
+  transition: all 0.3s;
+}
+
+.option-btn:hover .option-letter {
+  background: var(--blue-ink);
+  color: #fff;
+}
+
+/* Scribble check mark on selected */
+.option-btn.selected {
+  background: rgba(90, 122, 74, 0.1);
+  border-color: var(--green);
+  border-width: 2px;
+  box-shadow: 1px 2px 8px rgba(90, 122, 74, 0.12);
+  transform: translateX(3px);
+}
+
+.option-btn.selected .option-letter {
+  background: var(--green);
+  color: #fff;
+}
+
+.option-btn.selected::after {
+  content: '✓';
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%) rotate(-5deg);
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+/* ========== NAVIGATION ROW ========== */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-hint {
+  font-size: 0.78rem;
+  color: var(--ink-faded);
+  font-style: italic;
+}
+
+/* ========== RESULT PAGE ========== */
+.result-card {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.result-card .result-stamp {
+  display: inline-block;
+  font-size: 4rem;
+  margin-bottom: 6px;
+  animation: stampIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stampIn {
+  from { transform: scale(0) rotate(-30deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.result-card .result-badge {
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-size: 0.8rem;
+  color: #fff;
+  background: var(--red-pencil);
+  padding: 4px 18px;
+  border-radius: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  transform: rotate(-1deg);
+}
+
+.result-card .result-title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--ink);
+  margin: 8px 0;
+  position: relative;
+  display: inline-block;
+}
+
+/* Double pencil underline */
+.result-card .result-title::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red-pencil) 0px,
+    var(--red-pencil) 5px,
+    transparent 5px,
+    transparent 8px
+  );
+  border-radius: 2px;
+}
+.result-card .result-title::before {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--blue-ink) 0px,
+    var(--blue-ink) 4px,
+    transparent 4px,
+    transparent 7px
+  );
+  border-radius: 2px;
+}
+
+.result-card .result-subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin: 12px 0 4px;
+  line-height: 1.7;
+}
+
+.result-card .result-desc {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  line-height: 1.85;
+  text-align: left;
+  margin: 16px 0;
+  padding: 18px 20px;
+  background: rgba(245, 224, 139, 0.15);
+  border-radius: 12px;
+  border: 1px dashed #d4c0a0;
+  position: relative;
+}
+
+/* Little pencil mark in corner */
+.result-card .result-desc::before {
+  content: '✏️';
+  position: absolute;
+  top: -12px; right: 12px;
+  font-size: 1.2rem;
+  opacity: 0.5;
+}
+
+.result-card .result-trait-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0 18px;
+}
+
+.result-card .trait-tag {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  padding: 4px 14px;
+  border-radius: 15px;
+  background: rgba(58, 90, 140, 0.08);
+  color: var(--blue-ink);
+  border: 1px solid rgba(58, 90, 140, 0.2);
+  white-space: nowrap;
+}
+
+/* Score bar chart (mini) */
+.mini-scores {
+  margin: 10px 0 0;
+  text-align: left;
+}
+
+.mini-scores .score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0;
+  font-size: 0.75rem;
+}
+
+.mini-scores .score-emoji { width: 22px; text-align: center; flex-shrink: 0; }
+.mini-scores .score-name  { width: 70px; flex-shrink: 0; color: var(--ink-faded); font-size: 0.72rem; }
+.mini-scores .score-bar-wrap {
+  flex: 1; height: 8px; background: rgba(0,0,0,0.05);
+  border-radius: 4px; overflow: hidden;
+}
+.mini-scores .score-bar-fill {
+  height: 100%; border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========== DOODLE DECORATIONS ========== */
+.doodle-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  font-size: 1.4rem;
+}
+
+/* Scribble circle */
+.scribble-circle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border: 2px dashed rgba(192, 80, 74, 0.2);
+  border-radius: 50%;
+  width: 50px; height: 50px;
+  transform: rotate(-10deg);
+}
+
+/* Corner doodle */
+.corner-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+  font-size: 2.5rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .app-container { padding: 28px 18px 24px; border-radius: 15px; }
+  .header h1 { font-size: 1.5rem; }
+  .q-text { font-size: 1rem; padding-left: 0; }
+  .option-btn { padding: 12px 12px; font-size: 0.88rem; }
+  .result-card .result-title { font-size: 1.5rem; }
+  .btn { padding: 10px 28px; font-size: 1.05rem; }
+}
+
+/* ========== SHARE AREA ========== */
+.share-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--ink-faded);
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(139, 115, 85, 0.2);
+}
+
+/* ========== SPARKLE ANIMATIONS ========== */
+.sparkle-container {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px; height: 8px;
+  pointer-events: none;
+  animation: sparkleFloat 1.5s ease-out forwards;
+  opacity: 0;
+}
+
+.sparkle::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 100%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: currentColor;
+  border-radius: 2px;
+}
+
+@keyframes sparkleFloat {
+  0%   { opacity: 0; transform: translateY(0) scale(0) rotate(0deg); }
+  30%  { opacity: 1; transform: translateY(-20px) scale(1.2) rotate(90deg); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0) rotate(180deg); }
+}
+
+.sparkle:nth-child(even) { animation-duration: 2s; }
+.sparkle:nth-child(3n) { animation-duration: 1.2s; animation-delay: 0.1s; }
+.sparkle:nth-child(5n+2) { animation-delay: 0.3s; }
+
+/* ========== SCREEN READER ONLY ========== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="app-container" id="appContainer">
+
+  <!-- Paper clip -->
+  <div class="paper-clip" aria-hidden="true">
+    <svg viewBox="0 0 32 70" fill="none">
+      <path d="M16 2 C16 2 4 8 4 22 C4 38 16 46 16 56 C16 66 4 68 4 58 C4 48 10 44 10 38 C10 32 8 28 8 20 C8 10 14 4 16 4" stroke="#a0a0a0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Random doodle decorations -->
+  <div class="doodle-star" style="top: 50px; left: 16px;">✦</div>
+  <div class="doodle-star" style="top: 80px; right: 18px;">✧</div>
+  <div class="doodle-star" style="bottom: 90px; left: 22px;">✦</div>
+  <div class="scribble-circle" style="bottom: 60px; right: -10px;"></div>
+  <div class="corner-doodle" style="bottom: 8px; left: 8px;">☘️</div>
+  <div class="corner-doodle" style="top: 40px; right: 40px; font-size: 1.8rem;">🖍️</div>
+
+  <!-- ========== PAGE 0: START ========== -->
+  <div class="page visible" id="page-start">
+    <div class="header">
+      <span class="date-badge">📅 6 月 1 日</span>
+      <h1>隐藏人格测试</h1>
+      <p class="subtitle">—— 找回你内心深处的那个小孩</p>
+    </div>
+
+    <div class="start-illustration">
+      <div class="doodle-group">
+        🎈
+        <div class="doodle-shadow"></div>
+      </div>
+    </div>
+
+    <p class="intro-text">
+      每个大人心里，都住着一个小孩。<br>
+      那个小孩喜欢什么？害怕什么？梦想着什么？<br>
+      用 <strong>8 道题</strong>，重新认识 Ta 吧 ✨
+    </p>
+
+    <div class="btn-center">
+      <button class="btn" onclick="startQuiz()" aria-label="开始测试">
+        ✏️ 开始测试
+      </button>
+    </div>
+  </div>
+
+  <!-- Question pages rendered by JS -->
+  <div class="page" id="page-question"></div>
+
+  <!-- ========== PAGE 10: RESULT ========== -->
+  <div class="page" id="page-result"></div>
+
+</div>
+
+<script>
+// ==================== DATA ====================
+
+const personalityTypes = {
+  leader: {
+    id: 'leader',
+    emoji: '🌟',
+    title: '永远的孩子王',
+    badge: '操场总司令',
+    subtitle: '你天生就是人群中的那个"孩子王"。',
+    desc: '还记得吗？你总是第一个冲上滑梯，第一个举手回答问题，第一个拉着大家去冒险的那个人。\n\n你的隐藏人格是<strong>永远的"孩子王"</strong>——无论长到多大，你身上那股不服输的劲头和感染他人的热情都不会消失。\n\n你喜欢带领别人、点燃气氛、让一切都变得好玩。你的超能力是：只要你在场，世界就会变得更明亮、更热闹。',
+    traits: ['热情活力', '领袖气质', '感染力强', '乐观开朗'],
+    color: '#e07050'
+  },
+  bookworm: {
+    id: 'bookworm',
+    emoji: '📚',
+    title: '书海漫游者',
+    badge: '知识收藏家',
+    subtitle: '你的内心世界丰富得像一座秘密图书馆。',
+    desc: '小时候的你，是不是总抱着一本书窝在角落里，忘记了吃饭时间？\n\n你的隐藏人格是<strong>"书海漫游者"</strong>——你对世界充满温柔的好奇，喜欢沉浸在自己的思绪里，用文字和想象编织出一个别人看不见的宇宙。\n\n你安静但不冷漠，独处但不孤独。你最珍贵的礼物是：能在浮躁的世界里，守住一份深沉的专注。',
+    traits: ['沉静专注', '内心丰富', '善于思考', '温柔深邃'],
+    color: '#5a7a4a'
+  },
+  artist: {
+    id: 'artist',
+    emoji: '🎨',
+    title: '梦想涂鸦师',
+    badge: '白日梦专家',
+    subtitle: '世界在你眼里，永远比别人多几种颜色。',
+    desc: '小时候的你，是不是喜欢在课本空白处画小人，把云朵看成动物，给每颗星星起名字？\n\n你的隐藏人格是<strong>"梦想涂鸦师"</strong>——你有一双发现美的眼睛和一颗拒绝平庸的心。规则对你来说是画布而非牢笼，你总能用别人想不到的方式表达自己。\n\n你的超能力是：在灰色的现实里，随手泼出一片彩虹。',
+    traits: ['创造力爆棚', '感性细腻', '天马行空', '审美独特'],
+    color: '#c050a0'
+  },
+  explorer: {
+    id: 'explorer',
+    emoji: '🔍',
+    title: '好奇探险家',
+    badge: '世界侦察兵',
+    subtitle: '你身体里住着一个永远在问"为什么"的小孩。',
+    desc: '小时候的你，是不是拆过闹钟、捉过虫子、把每一个"禁止入内"的牌子当成邀请函？\n\n你的隐藏人格是<strong>"好奇探险家"</strong>——未知对你来说不是恐惧，而是兴奋。你喜欢第一个尝试、第一个到达、第一个发现。\n\n你最珍贵的品质是：永远保持对世界的新鲜感，永远觉得"前面还有更好玩的"。',
+    traits: ['勇敢无畏', '好奇心强', '行动派', '探索精神'],
+    color: '#d08030'
+  },
+  sunshine: {
+    id: 'sunshine',
+    emoji: '☀️',
+    title: '温暖小太阳',
+    badge: '人间小暖炉',
+    subtitle: '你就像一团移动的温暖光芒。',
+    desc: '小时候的你，是不是会把零食分给哭泣的同学，会帮小蚂蚁搬家，会在别人难过时默默递上手帕？\n\n你的隐藏人格是<strong>"温暖小太阳"</strong>——你的同理心是天生的，不需要理由就能感受到别人的情绪，并本能地想要给予温暖。\n\n你的超能力是：让人在你身边感到安全、被接纳。你是很多人心里的"避风港"。',
+    traits: ['温柔善良', '同理心强', '乐于助人', '治愈系'],
+    color: '#e8a020'
+  },
+  observer: {
+    id: 'observer',
+    emoji: '👁️',
+    title: '安静观察者',
+    badge: '角落里的大人',
+    subtitle: '你话不多，但心里什么都明白。',
+    desc: '小时候的你，是不是喜欢坐在一旁看别人玩，先搞清楚规则再默默加入？是不是总能注意到别人忽略的细节？\n\n你的隐藏人格是<strong>"安静观察者"</strong>——你像一个小小的哲学家，习惯先理解世界再参与世界。你不急着表达，但你的每一句话都经过深思熟虑。\n\n你的超能力是：洞察。你能看到表象之下的真相，能在混乱中找到秩序。',
+    traits: ['冷静理性', '洞察力强', '深思熟虑', '沉稳可靠'],
+    color: '#4a6a8a'
+  },
+  melody: {
+    id: 'melody',
+    emoji: '🎵',
+    title: '快乐音符',
+    badge: '人间小喇叭',
+    subtitle: '有你的地方，就有笑声。',
+    desc: '小时候的你，是不是边走边唱歌，把楼梯扶手当琴键，用筷子在碗上敲出节奏？\n\n你的隐藏人格是<strong>"快乐音符"</strong>——你天生自带BGM，生命在你眼里就是一首欢快的歌。你不喜欢沉重的东西，总能用幽默和乐观化解尴尬和悲伤。\n\n你的超能力是：让别人也快乐起来。你是聚会里的气氛组，是朋友圈里的正能量发射塔。',
+    traits: ['快乐感染力', '幽默风趣', '随性自由', '正能量'],
+    color: '#c08030'
+  },
+  inventor: {
+    id: 'inventor',
+    emoji: '🔧',
+    title: '小小发明家',
+    badge: '手工课代表',
+    subtitle: '你的大脑里装着一个不停运转的创意工厂。',
+    desc: '小时候的你，是不是用纸箱做过城堡，用橡皮筋和木棍做过弹弓，把坏了的东西拆开研究怎么修好？\n\n你的隐藏人格是<strong>"小小发明家"</strong>——你看到问题本能地就想解决它，看到材料本能地就想把它变成有用的东西。你不满足于"就这样吧"，你总在想"还能更好"。\n\n你的超能力是：化平凡为神奇。给你一堆废品，你还世界一个发明。',
+    traits: ['聪明机智', '动手能力强', '善于解决问题', '创新精神'],
+    color: '#3a7a6a'
+  }
+};
+
+// Questions: each option maps to a personality key
+const questions = [
+  {
+    q: '如果有一整个下午的自由时间，你最想做什么？',
+    options: [
+      { text: '召集小伙伴们一起玩游戏、比赛', type: 'leader' },
+      { text: '找一本有趣的书，安安静静地读完', type: 'bookworm' },
+      { text: '拿出画笔和纸，随便画点什么', type: 'artist' },
+      { text: '去外面探险，看看有没有新发现', type: 'explorer' }
+    ]
+  },
+  {
+    q: '班里来了一个新同学，你会怎么做？',
+    options: [
+      { text: '热情地过去打招呼，帮他融入大家', type: 'sunshine' },
+      { text: '先在旁边观察，看看他是什么样的人', type: 'observer' },
+      { text: '如果他需要帮忙，我就悄悄帮他', type: 'bookworm' },
+      { text: '拉他加入我正玩的有趣游戏', type: 'leader' }
+    ]
+  },
+  {
+    q: '老师布置了一个手工作业，你的做法是？',
+    options: [
+      { text: '做一个与众不同、有创意的作品', type: 'artist' },
+      { text: '研究各种方法，找到最巧妙的方案', type: 'inventor' },
+      { text: '认真研究要求，一步步做到最好', type: 'observer' },
+      { text: '边做边玩边唱歌，享受整个过程', type: 'melody' }
+    ]
+  },
+  {
+    q: '下面哪样东西最让你心动？',
+    options: [
+      { text: '一套积木或科学实验套装', type: 'inventor' },
+      { text: '一盒彩色画笔和厚厚的画本', type: 'artist' },
+      { text: '一个毛绒玩偶或一只小宠物', type: 'sunshine' },
+      { text: '一个望远镜或探险装备', type: 'explorer' }
+    ]
+  },
+  {
+    q: '如果让你拥有一种超能力，你会选？',
+    options: [
+      { text: '飞行的能力，想去哪里就去哪里', type: 'explorer' },
+      { text: '治愈别人的能力，让大家都开心', type: 'sunshine' },
+      { text: '让画出来的东西都变成真的', type: 'artist' },
+      { text: '把看过的书都完美记在脑子里', type: 'bookworm' }
+    ]
+  },
+  {
+    q: '课间十分钟，你一般会做什么？',
+    options: [
+      { text: '哼着歌在走廊里溜达', type: 'melody' },
+      { text: '组织大家玩一个小游戏', type: 'leader' },
+      { text: '用橡皮和回形针做个小玩意', type: 'inventor' },
+      { text: '坐在座位上观察窗外的世界', type: 'observer' }
+    ]
+  },
+  {
+    q: '你心中最美好的周末早晨是什么样的？',
+    options: [
+      { text: '窝在沙发里，身边堆满喜欢的书', type: 'bookworm' },
+      { text: '听着喜欢的歌，跳着舞开始新一天', type: 'melody' },
+      { text: '背上包去一个从没去过的地方', type: 'explorer' },
+      { text: '把家里的旧东西改造出新花样', type: 'inventor' }
+    ]
+  },
+  {
+    q: '如果让你形容自己，你觉得你更像？',
+    options: [
+      { text: '一棵安静但根基很深的大树', type: 'observer' },
+      { text: '一阵温柔拂面的春风', type: 'sunshine' },
+      { text: '一面在风中飘扬的旗子', type: 'leader' },
+      { text: '一个跳跃不停的音符', type: 'melody' }
+    ]
+  }
+];
+
+// Verify each type appears 4 times
+// (Validation done at design time)
+
+// ==================== STATE ====================
+let currentQuestion = 0;
+let scores = Object.fromEntries(
+  Object.keys(personalityTypes).map(k => [k, 0])
+);
+let selectedAnswer = null; // index within current question
+
+// ==================== DOM REFS ====================
+const pageStart    = document.getElementById('page-start');
+const pageQuestion = document.getElementById('page-question');
+const pageResult   = document.getElementById('page-result');
+
+// ==================== FUNCTIONS ====================
+
+function showPage(pageEl) {
+  [pageStart, pageQuestion, pageResult].forEach(p => p.classList.remove('visible'));
+  pageEl.classList.add('visible');
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  scores = Object.fromEntries(Object.keys(personalityTypes).map(k => [k, 0]));
+  selectedAnswer = null;
+  renderQuestion();
+  showPage(pageQuestion);
+}
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  selectedAnswer = null;
+
+  const progressHTML = questions.map((_, i) => {
+    let cls = '';
+    if (questionAnswers[i] !== null) cls = 'done';
+    if (i === currentQuestion) cls = 'active';
+    return `<span class="progress-dot ${cls}" title="第${i+1}题"></span>`;
+  }).join('');
+
+  // Pre-select previously chosen answer for this question
+  const prevChoice = questionAnswers[currentQuestion];
+  const prevChoiceIdx = prevChoice !== null
+    ? q.options.findIndex(o => o.type === prevChoice)
+    : -1;
+
+  const optionsHTML = q.options.map((opt, i) => {
+    const letter = String.fromCharCode(65 + i); // A, B, C, D
+    const selClass = (i === prevChoiceIdx) ? ' selected' : '';
+    return `
+      <li>
+        <button class="option-btn${selClass}" onclick="selectAnswer(${i}, this)" aria-label="选项 ${letter}">
+          <span class="option-letter">${letter}</span>
+          <span>${opt.text}</span>
+        </button>
+      </li>
+    `;
+  }).join('');
+
+  // Restore selectedAnswer if previously answered
+  if (prevChoiceIdx >= 0) {
+    // We'll set selectedAnswer after render, in a microtask
+    setTimeout(() => { selectedAnswer = prevChoiceIdx; }, 0);
+  }
+
+  const isLast = currentQuestion === questions.length - 1;
+
+  pageQuestion.innerHTML = `
+    <div class="header">
+      <span class="date-badge">📅 第 ${currentQuestion + 1} / ${questions.length} 题</span>
+    </div>
+    <div class="progress-wrap">${progressHTML}</div>
+    <div class="q-number"><span class="pencil-circle">${currentQuestion + 1}</span> <span style="color:var(--ink-faded);">请选择一个选项</span></div>
+    <div class="q-text">${q.q}</div>
+    <ul class="options-list">${optionsHTML}</ul>
+    <div class="nav-row">
+      <span class="nav-hint">
+        ${currentQuestion > 0 ? `<a href="javascript:prevQuestion()" style="color:var(--blue-ink);text-decoration:none;cursor:pointer;">← 上一题</a>` : '🎈 六一快乐'}
+      </span>
+      <button class="btn ${isLast ? 'btn-secondary' : ''}" id="btnNext" ${prevChoiceIdx < 0 ? 'disabled' : ''} onclick="nextQuestion()">
+        ${isLast ? '🔮 揭晓结果' : '下一题 →'}
+      </button>
+    </div>
+  `;
+}
+
+function selectAnswer(index, btnEl) {
+  // Remove all selected states
+  pageQuestion.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  // Add to clicked
+  btnEl.classList.add('selected');
+  selectedAnswer = index;
+
+  // Enable next button
+  const btnNext = document.getElementById('btnNext');
+  if (btnNext) btnNext.disabled = false;
+}
+
+// Track per-question answers for proper back-navigation
+let questionAnswers = new Array(8).fill(null); // stores type key or null
+
+function nextQuestion() {
+  if (selectedAnswer === null) return;
+  const chosenType = questions[currentQuestion].options[selectedAnswer].type;
+
+  // If we're re-answering, undo previous score
+  if (questionAnswers[currentQuestion] !== null) {
+    scores[questionAnswers[currentQuestion]]--;
+  }
+
+  questionAnswers[currentQuestion] = chosenType;
+  scores[chosenType]++;
+
+  currentQuestion++;
+  selectedAnswer = null;
+  if (currentQuestion >= questions.length) {
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion === 0) return;
+  currentQuestion--;
+  selectedAnswer = null;
+  renderQuestion();
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  scores = Object.fromEntries(Object.keys(personalityTypes).map(k => [k, 0]));
+  selectedAnswer = null;
+  questionAnswers = new Array(8).fill(null);
+  renderQuestion();
+  showPage(pageQuestion);
+}
+
+function finishQuiz() {
+  // Answer already recorded by nextQuestion() — just compute result
+
+  // Find the top type
+  let topType = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+
+  // Handle ties: pick the one with more "recent" answers (higher question index)
+  const tiedTypes = Object.keys(scores).filter(k => scores[k] === scores[topType]);
+  if (tiedTypes.length > 1) {
+    // Among tied, find the one with the latest answer
+    let latestQ = -1;
+    for (const t of tiedTypes) {
+      for (let i = questionAnswers.length - 1; i >= 0; i--) {
+        if (questionAnswers[i] === t && i > latestQ) {
+          latestQ = i;
+          topType = t;
+        }
+      }
+    }
+  }
+
+  const result = personalityTypes[topType];
+  renderResult(result);
+  showPage(pageResult);
+}
+
+function renderResult(result) {
+  // Build mini score bars
+  const sortedTypes = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const barColors = [
+    'var(--red-pencil)', 'var(--blue-ink)', 'var(--green)',
+    '#d08030', '#c050a0', '#3a7a6a', '#e8a020', '#6b5b4b'
+  ];
+
+  const scoreBarsHTML = sortedTypes.map(([key, score], i) => {
+    const p = personalityTypes[key];
+    const pct = Math.round((score / 4) * 100);
+    return `
+      <div class="score-row">
+        <span class="score-emoji">${p.emoji}</span>
+        <span class="score-name">${p.title}</span>
+        <span class="score-bar-wrap">
+          <span class="score-bar-fill" style="width:${pct}%;background:${barColors[i]};"></span>
+        </span>
+        <span style="font-size:0.7rem;color:var(--ink-faded);width:20px;">${score}/4</span>
+      </div>
+    `;
+  }).join('');
+
+  pageResult.innerHTML = `
+    <div class="result-card">
+      <div class="result-stamp">${result.emoji}</div>
+      <div class="result-badge">${result.badge}</div>
+      <div class="result-title">${result.title}</div>
+      <p class="result-subtitle">${result.subtitle}</p>
+
+      <div class="result-desc">
+        ${result.desc.replace(/\n/g, '<br>')}
+      </div>
+
+      <div class="result-trait-tags">
+        ${result.traits.map(t => `<span class="trait-tag">${t}</span>`).join('')}
+      </div>
+
+      <details style="text-align:left;margin-top:8px;">
+        <summary style="cursor:pointer;color:var(--ink-faded);font-size:0.82rem;user-select:none;">
+          📊 查看各项得分明细
+        </summary>
+        <div class="mini-scores" style="margin-top:8px;">
+          ${scoreBarsHTML}
+        </div>
+      </details>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+        <button class="btn" onclick="startQuiz()">🔄 再测一次</button>
+        <button class="btn btn-secondary" onclick="shareResult('${result.title}')">📋 分享结果</button>
+      </div>
+
+      <p class="share-hint">
+        🎈 六一儿童节快乐！愿你永远保持童心 ✨
+      </p>
+    </div>
+  `;
+
+  // Animate score bars
+  setTimeout(() => {
+    const bars = pageResult.querySelectorAll('.score-bar-fill');
+    bars.forEach((bar, i) => {
+      const finalWidth = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = finalWidth; }, i * 80);
+    });
+  }, 300);
+
+  // Spawn celebratory sparkles
+  spawnSparkles(pageResult);
+}
+
+function shareResult(title) {
+  const shareText = `🎈 我的六一隐藏人格是【${title}】！\n\n快来测测你内心深处的那个小孩是什么样子的吧～\n#六一儿童节 #隐藏人格测试`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(shareText).then(() => {
+      showToast('✅ 已复制分享文案，去发给朋友吧！');
+    }).catch(() => {
+      showToast(shareText);
+    });
+  } else {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = shareText;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✅ 已复制分享文案，去发给朋友吧！');
+  }
+}
+
+function showToast(msg) {
+  const existing = document.querySelector('.toast-msg');
+  if (existing) existing.remove();
+
+  const toast = document.createElement('div');
+  toast.className = 'toast-msg';
+  toast.textContent = msg;
+  toast.style.cssText = `
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 10px 24px;
+    border-radius: 25px; font-size: 0.85rem; z-index: 999;
+    font-family: var(--font-body);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    animation: toastIn 0.4s ease, toastOut 0.4s ease 2.2s forwards;
+    pointer-events: none;
+  `;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2800);
+}
+
+function spawnSparkles(container) {
+  const colors = ['#f5a623', '#e07050', '#f8e71c', '#5a7a4a', '#3a8cba', '#c050a0', '#f06292', '#4dd0e1'];
+  const containerRect = container.getBoundingClientRect();
+
+  // Create a sparkle wrapper
+  const wrapper = document.createElement('div');
+  wrapper.className = 'sparkle-container';
+  container.querySelector('.result-card').appendChild(wrapper);
+
+  for (let i = 0; i < 18; i++) {
+    const spark = document.createElement('div');
+    spark.className = 'sparkle';
+    spark.style.cssText = `
+      left: ${10 + Math.random() * 80}%;
+      top: ${20 + Math.random() * 50}%;
+      color: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-delay: ${Math.random() * 0.8}s;
+      width: ${4 + Math.random() * 8}px;
+      height: ${4 + Math.random() * 8}px;
+    `;
+    wrapper.appendChild(spark);
+  }
+
+  // Clean up after all animations finish
+  setTimeout(() => wrapper.remove(), 2800);
+}
+
+// Inject toast animation keyframes
+const toastStyle = document.createElement('style');
+toastStyle.textContent = `
+  @keyframes toastIn  { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+  @keyframes toastOut { from { opacity:1; } to { opacity:0; transform:translateX(-50%) translateY(-10px); } }
+`;
+document.head.appendChild(toastStyle);
+
+// ==================== INIT ====================
+// Show start page by default (already visible in HTML)
+
+console.log('🎈 六一儿童节隐藏人格测试已就绪！');
+console.log('📝 共 ' + questions.length + ' 道题');
+console.log('🎭 ' + Object.keys(personalityTypes).length + ' 种人格结果');
+</script>
+</body>
+</html>
